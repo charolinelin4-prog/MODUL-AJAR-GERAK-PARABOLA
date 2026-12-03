@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Modul Fisika Fase E | Gerak Parabola (Inkuiri Terbimbing)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fdf2f8; color: #1f2937; }
+    .tab-active { background-color: #db2777; color: white; box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3); }
+    canvas { background: linear-gradient(to bottom, #e0f2fe 0%, #f0f9ff 82%, #16a34a 82%, #15803d 100%); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-gray-900 text-white border-b-4 border-pink-500 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-pink-400 font-bold">Fisika Fase E / Kelas X • Inkuiri Terbimbing</span>
+        <h1 class="text-xl md:text-2xl font-bold">E-Modul Interaktif: Gerak Parabola</h1>
+      </div>
+      <div class="flex items-center gap-2 bg-gray-800 px-3 py-1.5 rounded-full border border-pink-500/40 text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Live Spreadsheet Terhubung</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- IDENTITAS SISWA -->
+  <section class="max-w-6xl mx-auto w-full px-4 mt-6">
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-pink-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div>
+        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nama Lengkap Peserta Didik</label>
+        <input type="text" id="studentName" placeholder="Contoh: Rina Amelia" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 focus:border-pink-500 focus:outline-none text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Kelas & Kelompok</label>
+        <input type="text" id="studentClass" placeholder="Contoh: X.1 / Kelompok 2" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 focus:border-pink-500 focus:outline-none text-sm" />
+      </div>
+      <div class="text-xs text-gray-500 bg-pink-50 p-2.5 rounded-lg border border-pink-100">
+        💡 <b>Info:</b> Isi Nama & Kelas terlebih dahulu agar progres Pretest, Praktikum, dan Posttest terekam otomatis di Google Sheets guru.
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGASI TAB -->
+  <nav class="max-w-6xl mx-auto w-full px-4 mt-5">
+    <div class="flex flex-wrap gap-2 bg-white p-2 rounded-xl shadow-sm border border-pink-100">
+      <button onclick="switchTab('tab-materi', this)" class="nav-btn tab-active px-4 py-2 rounded-lg text-sm font-semibold transition">1. Pendahuluan & Materi</button>
+      <button onclick="switchTab('tab-pretest', this)" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-pink-50 transition">2. Tes Prasyarat & Orientasi</button>
+      <button onclick="switchTab('tab-simulasi', this)" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-pink-50 transition">3. Lab Virtual & LKPD</button>
+      <button onclick="switchTab('tab-posttest', this)" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-pink-50 transition">4. Uji Pemahaman & Refleksi</button>
+    </div>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+
+    <!-- TAB 1: MATERI & CP -->
+    <div id="tab-materi" class="tab-content space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100">
+        <h2 class="text-lg font-bold text-pink-700 mb-2">Tujuan Pembelajaran & Pemahaman Bermakna</h2>
+        <p class="text-sm text-gray-700 leading-relaxed mb-4">
+          Peserta didik mampu membuktikan prinsip gerak parabola melalui pembelajaran berbasis fenomena sehari-hari dengan sikap ilmiah dan profil pelajar Pancasila (mandiri, bernalar kritis, kreatif, dan bergotong royong).
+        </p>
+        <div class="bg-gray-900 text-white p-4 rounded-xl border-l-4 border-pink-500">
+          <h3 class="font-bold text-pink-400 text-sm mb-1">Konsep Inti Gerak Parabola (Gerak Peluru)</h3>
+          <p class="text-xs md:text-sm text-gray-200 leading-relaxed">
+            Gerak parabola merupakan perpaduan dua jenis gerak lurus yang saling tegak lurus, yaitu <b>Gerak Lurus Beraturan (GLB)</b> pada sumbu horizontal ($x$) dan <b>Gerak Lurus Berubah Beraturan (GLBB)</b> pada sumbu vertikal ($y$) dengan percepatan gravitasi $g$ ke bawah.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="p-4 rounded-xl bg-pink-50 border border-pink-200">
+            <h4 class="font-bold text-pink-800 text-sm mb-2">1. Komponen Kecepatan Awal</h4>
+            <p class="text-xs text-gray-700">Sumbu X (GLB): $v_{0x} = v_0 \cos\theta$</p>
+            <p class="text-xs text-gray-700 mt-1">Sumbu Y (GLBB): $v_{0y} = v_0 \sin\theta$</p>
+          </div>
+          <div class="p-4 rounded-xl bg-pink-50 border border-pink-200">
+            <h4 class="font-bold text-pink-800 text-sm mb-2">2. Titik Tertinggi ($y_{\max}$)</h4>
+            <p class="text-xs text-gray-700">Saat puncak, $v_y = 0$, sehingga:</p>
+            <p class="text-xs text-gray-700 mt-1">$y_{\max} = \frac{v_0^2 \sin^2\theta}{2g}$</p>
+          </div>
+          <div class="p-4 rounded-xl bg-pink-50 border border-pink-200">
+            <h4 class="font-bold text-pink-800 text-sm mb-2">3. Jangkauan Terjauh ($x_{\max}$)</h4>
+            <p class="text-xs text-gray-700">Kembali ke ketinggian awal ($y=0$):</p>
+            <p class="text-xs text-gray-700 mt-1">$x_{\max} = \frac{v_0^2 \sin 2\theta}{g}$</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TES PRASYARAT & ORIENTASI -->
+    <div id="tab-pretest" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100">
+        <h2 class="text-lg font-bold text-pink-700 mb-3">A. Tes Prasyarat (Vektor & Trigonometri)</h2>
+        <div class="space-y-4 text-sm">
+          <div>
+            <p class="font-semibold mb-1">1. Manakah kelompok besaran berikut yang seluruhnya merupakan besaran vektor?</p>
+            <select id="pre1" class="w-full md:w-2/3 p-2 border rounded-lg">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">Massa, waktu, suhu, kelajuan</option>
+              <option value="B">Perpindahan, kecepatan, gaya, momentum</option>
+              <option value="C">Jarak, laju, percepatan, usaha</option>
+            </select>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">2. Berapakah nilai $\sin 45^\circ$ dan $\cos 45^\circ$?</p>
+            <select id="pre2" class="w-full md:w-2/3 p-2 border rounded-lg">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">0,5 dan 0,866</option>
+              <option value="B">0,707 ($\frac{1}{2}\sqrt{2}$) dan 0,707 ($\frac{1}{2}\sqrt{2}$)</option>
+              <option value="C">1 dan 0</option>
+            </select>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">3. Pada gerak parabola ideal (abaikan gesekan udara), bagaimana kecepatan horizontal ($v_x$) benda selama bergerak?</p>
+            <select id="pre3" class="w-full md:w-2/3 p-2 border rounded-lg">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">Selalu tetap (GLB)</option>
+              <option value="B">Nol saat di titik tertinggi</option>
+              <option value="C">Semakin besar saat turun</option>
+            </select>
+          </div>
+          <button onclick="submitPretest()" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition">
+            Simpan & Kirim Tes Prasyarat
+          </button>
+          <p id="pretestFeedback" class="text-xs font-semibold text-emerald-700"></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100">
+        <h2 class="text-lg font-bold text-pink-700 mb-3">B. Orientasi Masalah & Perumusan Hipotesis</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="p-4 bg-pink-50 rounded-xl border border-pink-200">
+            <h3 class="font-bold text-sm text-gray-800 mb-1">Fenomena 1: Melempar Sampah ke Tong</h3>
+            <p class="text-xs text-gray-600">Mengapa saat kita melempar gumpalan kertas ke tong sampah dari jarak tertentu, terkadang kertas masuk tepat sasaran dan terkadang meleset?</p>
+          </div>
+          <div class="p-4 bg-pink-50 rounded-xl border border-pink-200">
+            <h3 class="font-bold text-sm text-gray-800 mb-1">Fenomena 2: Tembakan Peluru Meriam</h3>
+            <p class="text-xs text-gray-600">Bagaimana pengaruh sudut elevasi ($\theta$) dan kecepatan awal ($v_0$) terhadap tinggi maksimum dan jarak jatuh peluru meriam?</p>
+          </div>
+        </div>
+        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tuliskan Rumusan Masalah & Hipotesis Sementara Kelompokmu:</label>
+        <textarea id="hipotesisInput" rows="3" placeholder="Contoh: Jika sudut elevasi diperbesar dari 35° hingga 45°, maka jarak jangkauan maksimum akan semakin jauh, sedangkan jika sudut > 45° jaraknya akan kembali memendek..." class="w-full p-3 border rounded-xl text-sm focus:border-pink-500 focus:outline-none"></textarea>
+      </div>
+    </div>
+
+    <!-- TAB 3: SIMULASI VIRTUAL & LKPD -->
+    <div id="tab-simulasi" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-pink-700">Laboratorium Virtual Gerak Parabola</h2>
+            <p class="text-xs text-gray-600">Atur ketinggian meriam = <b>0 m</b>, kecepatan awal = <b>10 m/s</b>, lalu uji sudut <b>35°, 45°, 55°, dan 65°</b> sesuai langkah LKPD.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="fireCannon()" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 py-2 rounded-lg text-sm shadow">🔥 Tembakkan</button>
+            <button onclick="clearTrajectories()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-3 py-2 rounded-lg text-sm">🧹 Hapus Jejak</button>
+          </div>
+        </div>
+
+        <!-- CANVAS SIMULASI -->
+        <div class="relative rounded-xl overflow-hidden border-2 border-gray-800 shadow-inner">
+          <canvas id="simCanvas" width="900" height="400" class="w-full h-auto block"></canvas>
+          <!-- HUD Pembacaan Real-time -->
+          <div class="absolute top-3 right-3 bg-gray-900/90 text-white p-3 rounded-xl text-xs space-y-1 border border-pink-500/40 backdrop-blur">
+            <div class="font-bold text-pink-400 border-b border-gray-700 pb-1 mb-1">📊 Alat Ukur Lintasan ($g = 10\text{ m/s}^2$)</div>
+            <div>Waktu Terbang ($t$): <span id="hudTime" class="font-mono font-bold text-emerald-400">0.00 s</span></div>
+            <div>Jarak Horizontal ($x$): <span id="hudX" class="font-mono font-bold text-sky-400">0.00 m</span></div>
+            <div>Ketinggian ($y$): <span id="hudY" class="font-mono font-bold text-amber-400">0.00 m</span></div>
+            <div class="border-t border-gray-700 pt-1 mt-1">
+              <div>Tinggi Maks ($y_{\max}$): <span id="hudYMax" class="font-mono font-bold text-pink-400">0.00 m</span></div>
+              <div>Jarak Terjauh ($x_{\max}$): <span id="hudXMax" class="font-mono font-bold text-pink-400">0.00 m</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL KONTROL SIMULASI -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4 bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs">
+          <div>
+            <label class="font-bold flex justify-between">Kecepatan Awal ($v_0$): <span id="valV0" class="text-pink-600">10 m/s</span></label>
+            <input type="range" id="sliderV0" min="5" max="25" step="1" value="10" oninput="updateControls()" class="w-full accent-pink-600 mt-1" />
+          </div>
+          <div>
+            <label class="font-bold flex justify-between">Sudut Elevasi ($\theta$): <span id="valAngle" class="text-pink-600">35°</span></label>
+            <input type="range" id="sliderAngle" min="15" max="85" step="5" value="35" oninput="updateControls()" class="w-full accent-pink-600 mt-1" />
+          </div>
+          <div>
+            <label class="font-bold flex justify-between">Ketinggian Meriam ($y_0$): <span id="valH0" class="text-pink-600">0 m</span></label>
+            <input type="range" id="sliderH0" min="0" max="10" step="1" value="0" oninput="updateControls()" class="w-full accent-pink-600 mt-1" />
+          </div>
+          <div class="flex flex-col justify-center gap-1.5">
+            <label class="flex items-center gap-2 cursor-pointer font-semibold">
+              <input type="checkbox" id="chkVectors" checked class="accent-pink-600" /> Tampilkan Vektor ($v_x, v_y$)
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold">
+              <input type="checkbox" id="chkSlow" class="accent-pink-600" /> Mode Gerak Lambat (Slow)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL PENGAMATAN LKPD -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100">
+        <h3 class="text-lg font-bold text-pink-700 mb-2">Tabel Data Hasil Pengamatan LKPD ($v_0 = 10\text{ m/s}$, $y_0 = 0\text{ m}$)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse border border-gray-200">
+            <thead class="bg-pink-100 text-pink-900">
+              <tr>
+                <th class="p-2.5 border">No</th>
+                <th class="p-2.5 border">Sudut Elevasi ($\theta$)</th>
+                <th class="p-2.5 border">Jarak Terjauh $x_{\max}$ (m)</th>
+                <th class="p-2.5 border">Tinggi Tertinggi $y_{\max}$ (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2 border text-center">1</td>
+                <td class="p-2 border font-semibold">$35^\circ$</td>
+                <td class="p-2 border"><input type="number" step="0.01" id="x35" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+                <td class="p-2 border"><input type="number" step="0.01" id="y35" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+              </tr>
+              <tr>
+                <td class="p-2 border text-center">2</td>
+                <td class="p-2 border font-semibold">$45^\circ$</td>
+                <td class="p-2 border"><input type="number" step="0.01" id="x45" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+                <td class="p-2 border"><input type="number" step="0.01" id="y45" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+              </tr>
+              <tr>
+                <td class="p-2 border text-center">3</td>
+                <td class="p-2 border font-semibold">$55^\circ$</td>
+                <td class="p-2 border"><input type="number" step="0.01" id="x55" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+                <td class="p-2 border"><input type="number" step="0.01" id="y55" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+              </tr>
+              <tr>
+                <td class="p-2 border text-center">4</td>
+                <td class="p-2 border font-semibold">$65^\circ$</td>
+                <td class="p-2 border"><input type="number" step="0.01" id="x65" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+                <td class="p-2 border"><input type="number" step="0.01" id="y65" placeholder="0.00" class="w-full p-1.5 border rounded" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Analisis Data & Kesimpulan Kelompok:</label>
+            <textarea id="kesimpulanInput" rows="3" placeholder="Jelaskan hubungan sudut elevasi terhadap tinggi maksimum dan jarak terjauh peluru..." class="w-full p-3 border rounded-xl text-sm focus:border-pink-500 focus:outline-none"></textarea>
+          </div>
+          <button onclick="submitLKPD()" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition">
+            📤 Kirim Laporan Praktikum & LKPD ke Spreadsheet
+          </button>
+          <p id="lkpdFeedback" class="text-xs font-semibold text-emerald-700"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: POSTTEST & REFLEKSI -->
+    <div id="tab-posttest" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100 space-y-4">
+        <h2 class="text-lg font-bold text-pink-700">Uji Pemahaman Konsep (Posttest)</h2>
+        
+        <div class="text-sm space-y-3">
+          <div>
+            <p class="font-semibold">1. Bola A ($30^\circ$) dan Bola B ($60^\circ$) ditendang dengan kecepatan awal sama ($20\text{ m/s}$). Pernyataan yang tepat adalah...</p>
+            <select id="post1" class="w-full p-2 border rounded-lg mt-1">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">Tinggi maksimum Bola B lebih besar, dan jangkauan horizontal keduanya sama (34,64 m)</option>
+              <option value="B">Tinggi maksimum Bola A lebih besar dan jangkauannya lebih jauh</option>
+              <option value="C">Kedua bola mencapai tinggi maksimum yang sama</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="font-semibold">2. Ketika bola berada tepat di titik tertinggi ($Q$), bagaimanakah keadaan kecepatan dan percepatannya?</p>
+            <select id="post2" class="w-full p-2 border rounded-lg mt-1">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">Kecepatan total nol dan percepatan nol</option>
+              <option value="B">Kecepatan vertikal $v_y = 0$, kecepatan horizontal $v_x = v_0\cos\theta$, percepatan $g$ ke bawah</option>
+              <option value="C">Kecepatan horizontal nol, percepatan ke atas</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="font-semibold">3. Siswa melempar bola dengan $v_0 = 20\text{ m/s}$ dan $\theta = 37^\circ$ ($\sin 37^\circ = 0,6; \cos 37^\circ = 0,8$) ke keranjang sejauh $30\text{ m}$ pada ketinggian sama. Apakah bola masuk keranjang?</p>
+            <select id="post3" class="w-full p-2 border rounded-lg mt-1">
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="A">Masuk tepat di tengah keranjang</option>
+              <option value="B">Tidak masuk, bola melintas 4,9 m di atas keranjang dan jatuh pada jarak 38,4 m</option>
+              <option value="C">Tidak masuk, bola jatuh sebelum mencapai jarak 30 m</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t">
+          <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Refleksi Pembelajaran (3 Hal Baru, 2 Hal Ingin Dipelajari, 1 Hal Belum Dipahami):</label>
+          <textarea id="refleksiInput" rows="3" placeholder="Tuliskan refleksi belajarmu hari ini..." class="w-full p-3 border rounded-xl text-sm focus:border-pink-500 focus:outline-none"></textarea>
+        </div>
+
+        <button onclick="submitPosttest()" class="bg-gray-900 hover:bg-pink-600 text-white font-bold px-6 py-2.5 rounded-lg text-sm transition">
+          ✅ Selesaikan & Kirim Hasil Posttest
+        </button>
+        <p id="posttestFeedback" class="text-xs font-semibold text-emerald-700"></p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 text-center py-4 text-xs mt-10">
+    E-Modul Fisika Fase E • Gerak Parabola (Model Inkuiri Terbimbing) • Terintegrasi Live Google Sheets
+  </footer>
+
+  <script>
+    // URL Web App Google Apps Script (Sudah Terhubung)
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4Ov46Y1BQrndV03DG_KHTh3dY9B0Pa4wET7iHggtwlGjGfeAC128r9XjaUyqP1Sl4Kw/exec';
+
+    // Navigasi Tab
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('text-gray-600');
+      });
+      btn.classList.add('tab-active');
+      btn.classList.remove('text-gray-600');
+    }
+
+    // Kirim Data ke Google Sheets
+    async function sendToSheets(payload, feedbackElId) {
+      const nama = document.getElementById('studentName').value.trim();
+      const kelas = document.getElementById('studentClass').value.trim();
+      const fb = document.getElementById(feedbackElId);
+
+      if (!nama || !kelas) {
+        alert('Mohon isi Nama Lengkap dan Kelas/Kelompok terlebih dahulu pada bagian atas halaman!');
+        return;
+      }
+
+      payload.nama = nama;
+      payload.kelas = kelas;
+      fb.textContent = '⏳ Mengirim data secara real-time ke Google Sheets...';
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        fb.textContent = '✅ Data berhasil dikirim dan tercatat otomatis di Live Google Sheets!';
+      } catch (err) {
+        fb.textContent = '❌ Gagal mengirim data. Periksa koneksi internet Anda.';
+      }
+    }
+
+    // Logika Pretest
+    function submitPretest() {
+      let score = 0;
+      if (document.getElementById('pre1').value === 'B') score += 33.3;
+      if (document.getElementById('pre2').value === 'B') score += 33.3;
+      if (document.getElementById('pre3').value === 'A') score += 33.4;
+      const finalScore = Math.round(score);
+
+      sendToSheets({
+        aktivitas: 'Pretest & Hipotesis',
+        skorPretest: finalScore + ' / 100',
+        hipotesis: document.getElementById('hipotesisInput').value
+      }, 'pretestFeedback');
+    }
+
+    // Logika LKPD
+    function submitLKPD() {
+      const dataExp = `35°:(x=${document.getElementById('x35').value}m, y=${document.getElementById('y35').value}m) | ` +
+                      `45°:(x=${document.getElementById('x45').value}m, y=${document.getElementById('y45').value}m) | ` +
+                      `55°:(x=${document.getElementById('x55').value}m, y=${document.getElementById('y55').value}m) | ` +
+                      `65°:(x=${document.getElementById('x65').value}m, y=${document.getElementById('y65').value}m)`;
+
+      sendToSheets({
+        aktivitas: 'Praktikum Virtual & LKPD',
+        hipotesis: document.getElementById('hipotesisInput').value,
+        dataEksperimen: dataExp,
+        kesimpulan: document.getElementById('kesimpulanInput').value
+      }, 'lkpdFeedback');
+    }
+
+    // Logika Posttest
+    function submitPosttest() {
+      let score = 0;
+      if (document.getElementById('post1').value === 'A') score += 33.3;
+      if (document.getElementById('post2').value === 'B') score += 33.3;
+      if (document.getElementById('post3').value === 'B') score += 33.4;
+      const finalScore = Math.round(score);
+
+      sendToSheets({
+        aktivitas: 'Posttest & Refleksi',
+        skorPosttest: finalScore + ' / 100',
+        refleksi: document.getElementById('refleksiInput').value
+      }, 'posttestFeedback');
+    }
+
+    // =========================================================================
+    // ENGINE SIMULASI VIRTUAL GERAK PARABOLA (HTML5 CANVAS)
+    // =========================================================================
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const g = 10; // m/s^2 sesuai modul
+    const scale = 32; // 1 meter = 32 pixel
+    const originX = 60;
+    const groundY = 330;
+
+    let trajectories = [];
+    let activeShot = null;
+    let animFrame = null;
+
+    function updateControls() {
+      document.getElementById('valV0').textContent = document.getElementById('sliderV0').value + ' m/s';
+      document.getElementById('valAngle').textContent = document.getElementById('sliderAngle').value + '°';
+      document.getElementById('valH0').textContent = document.getElementById('sliderH0').value + ' m';
+      if (!activeShot) drawScene();
+    }
+
+    function clearTrajectories() {
+      trajectories = [];
+      activeShot = null;
+      cancelAnimationFrame(animFrame);
+      document.getElementById('hudTime').textContent = '0.00 s';
+      document.getElementById('hudX').textContent = '0.00 m';
+      document.getElementById('hudY').textContent = '0.00 m';
+      document.getElementById('hudYMax').textContent = '0.00 m';
+      document.getElementById('hudXMax').textContent = '0.00 m';
+      drawScene();
+    }
+
+    function fireCannon() {
+      const v0 = parseFloat(document.getElementById('sliderV0').value);
+      const angleDeg = parseFloat(document.getElementById('sliderAngle').value);
+      const h0 = parseFloat(document.getElementById('sliderH0').value);
+      const rad = angleDeg * Math.PI / 180;
+
+      const vx = v0 * Math.cos(rad);
+      const vy0 = v0 * Math.sin(rad);
+
+      const tPeak = vy0 / g;
+      const yMax = h0 + (vy0 * vy0) / (2 * g);
+      const tTotal = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g;
+      const xMax = vx * tTotal;
+
+      const colors = ['#db2777', '#2563eb', '#d97706', '#7c3aed', '#059669'];
+      const color = colors[trajectories.length % colors.length];
+
+      activeShot = {
+        v0, angleDeg, h0, vx, vy0, t: 0,
+        yMax, xMax, tPeak, tTotal, color,
+        points: [{ x: 0, y: h0 }]
+      };
+
+      trajectories.push(activeShot);
+      cancelAnimationFrame(animFrame);
+      animate();
+    }
+
+    function animate() {
+      if (!activeShot) return;
+      const isSlow = document.getElementById('chkSlow').checked;
+      const dt = isSlow ? 0.008 : 0.025;
+
+      activeShot.t += dt;
+      if (activeShot.t >= activeShot.tTotal) {
+        activeShot.t = activeShot.tTotal;
+      }
+
+      const curX = activeShot.vx * activeShot.t;
+      const curY = Math.max(0, activeShot.h0 + activeShot.vy0 * activeShot.t - 0.5 * g * activeShot.t * activeShot.t);
+      activeShot.points.push({ x: curX, y: curY });
+
+      document.getElementById('hudTime').textContent = activeShot.t.toFixed(2) + ' s';
+      document.getElementById('hudX').textContent = curX.toFixed(2) + ' m';
+      document.getElementById('hudY').textContent = curY.toFixed(2) + ' m';
+      document.getElementById('hudYMax').textContent = activeShot.yMax.toFixed(2) + ' m';
+      document.getElementById('hudXMax').textContent = activeShot.xMax.toFixed(2) + ' m';
+
+      drawScene(curX, curY, activeShot);
+
+      if (activeShot.t < activeShot.tTotal) {
+        animFrame = requestAnimationFrame(animate);
+      } else {
+        activeShot = null;
+      }
+    }
+
+    function drawArrow(fromX, fromY, toX, toY, color, label) {
+      const headlen = 8;
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(label, toX + 5, toY - 5);
+      }
+    }
+
+    function drawScene(ballX = null, ballY = null, shot = null) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+      ctx.fillStyle = '#1f2937';
+      ctx.font = '11px monospace';
+      for (let m = 0; m <= 25; m += 2) {
+        const px = originX + m * scale;
+        ctx.beginPath();
+        ctx.moveTo(px, 20);
+        ctx.lineTo(px, groundY);
+        ctx.stroke();
+        ctx.fillText(m + 'm', px - 8, groundY + 18);
+      }
+
+      for (let h = 2; h <= 10; h += 2) {
+        const py = groundY - h * scale;
+        ctx.beginPath();
+        ctx.moveTo(originX, py);
+        ctx.lineTo(canvas.width - 20, py);
+        ctx.stroke();
+        ctx.fillText(h + 'm', 22, py + 4);
+      }
+
+      const h0 = parseFloat(document.getElementById('sliderH0').value);
+      const angleDeg = parseFloat(document.getElementById('sliderAngle').value);
+      const cannonY = groundY - h0 * scale;
+
+      if (h0 > 0) {
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(originX - 18, cannonY, 36, h0 * scale);
+      }
+
+      ctx.save();
+      ctx.translate(originX, cannonY);
+      ctx.rotate(-angleDeg * Math.PI / 180);
+      ctx.fillStyle = '#1f2937';
+      ctx.fillRect(0, -8, 38, 16);
+      ctx.fillStyle = '#db2777';
+      ctx.fillRect(32, -9, 6, 18);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(originX, cannonY, 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#be185d';
+      ctx.fill();
+
+      trajectories.forEach(tr => {
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        tr.points.forEach((pt, idx) => {
+          const px = originX + pt.x * scale;
+          const py = groundY - pt.y * scale;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        const peakX = originX + (tr.vx * tr.tPeak) * scale;
+        const peakY = groundY - tr.yMax * scale;
+        ctx.fillStyle = tr.color;
+        ctx.beginPath();
+        ctx.arc(peakX, peakY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (shot && ballX !== null) {
+        const px = originX + ballX * scale;
+        const py = groundY - ballY * scale;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (document.getElementById('chkVectors').checked) {
+          const curVy = shot.vy0 - g * shot.t;
+          drawArrow(px, py, px + shot.vx * 4, py, '#0284c7', 'vx');
+          drawArrow(px, py, px, py - curVy * 4, '#dc2626', 'vy');
+        }
+      }
+    }
+
+    drawScene();
+  </script>
+</body>
+</html>
